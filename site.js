@@ -4,6 +4,8 @@
   const links = Array.from(document.querySelectorAll('nav [data-route]'));
   const languageButton = document.querySelector('.language');
   const themeButton = document.querySelector('.theme');
+  const mascot = document.querySelector('.hero-picture img');
+  const lightMascotSrc = mascot.getAttribute('src');
   const preference = window.matchMedia('(prefers-color-scheme: dark)');
   const aliases = { execution: 'example', architecture: 'design', benchmarks: 'performance',
     'bench-workload': 'performance', 'bench-hot': 'performance',
@@ -21,6 +23,8 @@
   function updateTheme() {
     const dark = (theme || (preference.matches ? 'dark' : 'light')) === 'dark';
     root.dataset.theme = dark ? 'dark' : 'light';
+    const mascotSrc = dark ? mascot.dataset.darkSrc : lightMascotSrc;
+    if (mascot.getAttribute('src') !== mascotSrc) mascot.src = mascotSrc;
     themeButton.setAttribute('aria-label', lang === 'en' ? (dark ? 'Switch to light theme' : 'Switch to dark theme') : (dark ? '切换为浅色' : '切换为深色'));
   }
   function showPage(moveFocus = false) {
@@ -50,7 +54,7 @@
     links.forEach(a => a.setAttribute('aria-label', lang === 'en' ? a.dataset.labelEn : a.dataset.labelZh));
     languageButton.textContent = lang === 'en' ? '中文' : 'EN';
     languageButton.setAttribute('aria-label',lang === 'en' ? '切换到中文' : 'Switch to English');
-    document.querySelector('.hero-picture img').alt = lang === 'en'
+    mascot.alt = lang === 'en'
       ? 'A red panda fits a GPU chip onto a database.' : '戴着护目镜的小熊猫把一枚 GPU 芯片装到数据库上。';
     updateTheme();
     showPage();

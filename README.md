@@ -13,7 +13,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 | `index.html` | 五个页面的中英文内容、基准数据与代码示例 |
 | `styles.css` | 响应式布局、字体及浅色和深色主题 |
 | `site.js` | 页面切换、显示偏好和示例交互 |
-| `mascot.webp` | TenzzaDB 原创小熊猫主视觉 |
+| `mascot.webp`、`mascot-dark.webp` | 浅色与深色主题下的 TenzzaDB 原创小熊猫主视觉 |
 | `inter-latin.woff2`、`FONT-LICENSE.txt` | 随站点提供的 Inter 字体和授权文本 |
 
 设计参考 [GenDB-V](https://genlang-v.github.io/GenDB-V/)。项目说明与测量值来自 [TenzzaDB README 的 379c128 版本](https://github.com/TenzzaLab/TenzzaDB/blob/379c128/README.md)。更新数据时请同步检查首页与性能页的两种语言、硬件、负载和计时条件。
