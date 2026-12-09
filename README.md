@@ -1,20 +1,19 @@
 # TenzzaDB website
 
-TenzzaDB 宣传站。页面包含中英文查询示例、执行架构和两组 ClickBench 性能对照。网站是静态页面，可直接打开 `index.html`，也可以在本机运行：
+TenzzaDB 的中英双语项目网站包含首页、系统设计、显存缓存、SQL 查询示例和性能评测。静态资源全部随仓库提供，直接用浏览器打开 `index.html` 即可预览。也可以在仓库根目录启动本机服务：
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-浏览器打开 <http://127.0.0.1:8000>。无需安装依赖或构建。
+打开 <http://127.0.0.1:8000>。站点使用片段路由，专题链接可以直接分享，如 `/#/performance`。示例展示文档记录的状态字段。
 
 | 文件 | 用途 |
 | --- | --- |
-| `index.html` | 页面内容、示例代码、双语文案和图表数值 |
-| `styles.css` | 桌面和移动端样式 |
-| `site.js` | 语言切换、步骤导航和基准测试标签 |
-| `gpu-art.js` | 首页 GPU 芯片示意图 |
+| `index.html` | 五个页面的中英文内容、基准数据与代码示例 |
+| `styles.css` | 响应式布局、字体及浅色和深色主题 |
+| `site.js` | 页面切换、显示偏好和示例交互 |
+| `mascot.webp` | TenzzaDB 原创小熊猫主视觉 |
+| `inter-latin.woff2`、`FONT-LICENSE.txt` | 随站点提供的 Inter 字体和授权文本 |
 
-## 更新数据
-
-当前文案与数字取自 [TenzzaDB README，版本 379c128](https://github.com/TenzzaLab/TenzzaDB/blob/379c128/README.md)。维护者可在原仓库核对测量条件。修改结果时，同时更新首页摘要、对应图表、图轴和两种语言的测试说明。网页展示文档中的示例状态，数据库引擎在其部署环境中执行查询。
+设计参考 [GenDB-V](https://genlang-v.github.io/GenDB-V/)。项目说明与测量值来自 [TenzzaDB README 的 379c128 版本](https://github.com/TenzzaLab/TenzzaDB/blob/379c128/README.md)。更新数据时请同步检查首页与性能页的两种语言、硬件、负载和计时条件。
