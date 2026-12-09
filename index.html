@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081311">
+  <meta name="description" content="TenzzaDB runs analytical DuckDB SQL on a single NVIDIA or AMD GPU. Explore a query, its execution path, and ClickBench measurements.">
+  <meta property="og:title" content="TenzzaDB · Single-GPU analytical SQL">
+  <meta property="og:description" content="Follow a DuckDB query onto the GPU and explore measured performance.">
+  <meta property="og:type" content="website">
+  <title>TenzzaDB · Single-GPU analytical SQL</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23081311'/%3E%3Cpath d='M5 10h30l-4 7H21l-7 14H6l7-14H2z' fill='%2383e9b4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main" data-en="Skip to content" data-zh="跳到正文">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="wordmark" href="#top" aria-label="TenzzaDB"><span class="logo-mark" aria-hidden="true"></span>Tenzza<span>DB</span></a>
+      <nav id="main-nav" aria-label="Site navigation">
+        <a href="#execution" data-en="Walkthrough" data-zh="查询示例">Walkthrough</a>
+        <a href="#benchmarks" data-en="Benchmarks" data-zh="性能对照">Benchmarks</a>
+        <a href="#architecture" data-en="Architecture" data-zh="执行架构">Architecture</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="lang-switch" id="language-switch" aria-label="切换到中文"><span class="globe" aria-hidden="true">◎</span><span id="language-name">中文</span></button>
+        <button class="menu-button" id="menu-button" type="button" aria-label="Open navigation" aria-controls="main-nav" aria-expanded="false"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="hero-type" data-en="Native DuckDB extension" data-zh="DuckDB 原生扩展">Native DuckDB extension</p>
+          <h1 id="hero-title"><span data-en="Your DuckDB SQL," data-zh="用 DuckDB SQL，">Your DuckDB SQL,</span> <em data-en="on a single GPU." data-zh="在单卡上做分析。">on a single GPU.</em></h1>
+          <p class="hero-description" data-en="TenzzaDB runs supported analytical queries on NVIDIA or AMD GPUs. Keep your SQL and DuckDB connection. Let the engine choose where each query runs." data-zh="TenzzaDB 让现有 DuckDB 连接把支持的分析查询交给 NVIDIA 或 AMD GPU。你照常写 SQL，引擎选择执行路径。">TenzzaDB runs supported analytical queries on NVIDIA or AMD GPUs. Keep your SQL and DuckDB connection. Let the engine choose where each query runs.</p>
+          <div class="hero-actions">
+            <a class="cta primary" href="#execution"><span class="play-icon" aria-hidden="true"></span><span data-en="Explore a query" data-zh="看一条查询">Explore a query</span></a>
+            <a class="cta secondary" href="#benchmarks"><span class="bars-icon" aria-hidden="true"><i></i><i></i><i></i></span><span data-en="View benchmarks" data-zh="查看性能对照">View benchmarks</span></a>
+          </div>
+        </div>
+        <figure class="chip-figure">
+          <div class="chip-field"><canvas id="gpu-art" aria-hidden="true"></canvas></div>
+          <figcaption><span data-en="Single-GPU execution" data-zh="单卡执行">Single-GPU execution</span><span>CUDA <b> / </b> ROCm</span></figcaption>
+        </figure>
+      </div>
+    </section>
+    <div class="readouts"><div class="wrap readout-grid">
+      <div class="readout"><strong>0.197 <small>s</small></strong><span data-en="43 hot ClickBench queries" data-zh="43 条 ClickBench 热查询总耗时">43 hot ClickBench queries</span><span class="metric-context" data-en="100M rows · RTX 4090" data-zh="约 1 亿行 · RTX 4090">100M rows · RTX 4090</span></div>
+      <div class="readout"><strong>1.59<small>×</small></strong><span data-en="Same-machine speedup" data-zh="同机对照加速比">Same-machine speedup</span><span class="metric-context" data-en="30 unseen queries · vs. 32-core ClickHouse" data-zh="30 条未见查询 · 对比 32 核 ClickHouse">30 unseen queries · vs. 32-core ClickHouse</span></div>
+      <div class="readout"><strong>22 <small>/</small> 22</strong><span data-en="TPC-H queries matched DuckDB" data-zh="TPC-H 查询结果与 DuckDB 一致">TPC-H queries matched DuckDB</span><span class="metric-context" data-en="GPU execution · SF1 and SF10" data-zh="GPU 执行 · SF1 和 SF10">GPU execution · SF1 and SF10</span></div>
+    </div></div>
+    <section id="execution" class="execution-demo" aria-labelledby="execution-title">
+  <div class="wrap execution-layout">
+    <div class="execution-guide">
+      <p class="execution-eyebrow" data-en="Execution walkthrough" data-zh="执行示例">Execution walkthrough</p>
+      <h2 id="execution-title" data-en="Follow one query." data-zh="跟着一条查询走。">Follow one query.</h2>
+      <p class="execution-intro" data-en="Enable TenzzaDB, run a DuckDB query, then check which engine handled it." data-zh="启用 TenzzaDB，运行 DuckDB 查询，再检查这条查询由哪个引擎执行。">Enable TenzzaDB, run a DuckDB query, then check which engine handled it.</p>
+      <div class="execution-steps" aria-labelledby="execution-title">
+        <a class="execution-step" id="execution-tab-enable" href="#execution-enable">
+          <span class="execution-index" aria-hidden="true">01</span>
+          <span class="execution-step-copy">
+            <strong data-en="Enable" data-zh="启用">Enable</strong>
+            <span data-en="Open a read-only DuckDB connection." data-zh="以只读模式连接 DuckDB。">Open a read-only DuckDB connection.</span>
+          </span>
+          <span class="execution-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="execution-step" id="execution-tab-query" href="#execution-query">
+          <span class="execution-index" aria-hidden="true">02</span>
+          <span class="execution-step-copy">
+            <strong data-en="Query" data-zh="查询">Query</strong>
+            <span data-en="Rank checkout URLs by hit count." data-zh="按访问次数对结账页面 URL 排名。">Rank checkout URLs by hit count.</span>
+          </span>
+          <span class="execution-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="execution-step" id="execution-tab-inspect" href="#execution-inspect">
+          <span class="execution-index" aria-hidden="true">03</span>
+          <span class="execution-step-copy">
+            <strong data-en="Inspect" data-zh="检查">Inspect</strong>
+            <span data-en="Read the engine, kernel tier and CPU fallback count." data-zh="查看执行引擎、内核层级与 CPU 回退次数。">Read the engine, kernel tier and CPU fallback count.</span>
+          </span>
+          <span class="execution-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+    <div class="execution-examples">
+      <div class="execution-panel" id="execution-enable" aria-labelledby="execution-tab-enable">
+        <div class="execution-chrome">
+          <span class="execution-file"><span aria-hidden="true">›_</span> Python</span>
+          <button class="execution-copy" type="button" hidden><span data-en="Copy code" data-zh="复制代码">Copy code</span></button>
+        </div>
+        <pre class="execution-code"><code><span class="ex-key">import</span> duckdb
+<span class="ex-key">import</span> tenzza
+
+tenzza.<span class="ex-fn">enable</span>()
+
+con = duckdb.<span class="ex-fn">connect</span>(
+    <span class="ex-str">"analytics.duckdb"</span>,
+    read_only=<span class="ex-lit">True</span>,
+)</code></pre>
+        <p class="execution-footnote" data-en="This walkthrough uses an existing DuckDB database with an events table containing url and amount columns." data-zh="本例使用已有的 DuckDB 数据库，其中的 events 表包含 url 与 amount 两列。">This walkthrough uses an existing DuckDB database with an events table containing url and amount columns.</p>
+      </div>
+      <div class="execution-panel" id="execution-query" aria-labelledby="execution-tab-query">
+        <div class="execution-chrome">
+          <span class="execution-file"><span aria-hidden="true">›_</span> Python / SQL</span>
+          <button class="execution-copy" type="button" hidden><span data-en="Copy code" data-zh="复制代码">Copy code</span></button>
+        </div>
+        <pre class="execution-code"><code>con.<span class="ex-fn">execute</span>(<span class="ex-str">"""</span>
+    <span class="ex-key">SELECT</span> url, <span class="ex-fn">COUNT</span>(*) <span class="ex-key">AS</span> hits,
+           <span class="ex-fn">SUM</span>(amount) <span class="ex-key">AS</span> revenue
+    <span class="ex-key">FROM</span> events
+    <span class="ex-key">WHERE</span> url <span class="ex-key">LIKE</span> <span class="ex-str">'%checkout%'</span>
+    <span class="ex-key">GROUP BY</span> url
+    <span class="ex-key">ORDER BY</span> hits <span class="ex-key">DESC</span>
+    <span class="ex-key">LIMIT</span> <span class="ex-lit">5</span>
+<span class="ex-str">"""</span>).<span class="ex-fn">fetchall</span>()</code></pre>
+        <p class="execution-footnote" data-en="Run this in your deployment to get the five most visited matching URLs and their revenue totals." data-zh="在你的部署环境中运行这段 SQL，可取得匹配 URL 中访问次数最高的五项及各自的收入总额。">Run this in your deployment to get the five most visited matching URLs and their revenue totals.</p>
+      </div>
+      <div class="execution-panel" id="execution-inspect" aria-labelledby="execution-tab-inspect">
+        <div class="execution-chrome">
+          <span class="execution-file"><span aria-hidden="true">›_</span> Python</span>
+          <button class="execution-copy" type="button" hidden><span data-en="Copy code" data-zh="复制代码">Copy code</span></button>
+        </div>
+        <pre class="execution-code"><code>tenzza.<span class="ex-fn">status</span>(con)</code></pre>
+        <div class="execution-status">
+          <p class="execution-status-heading" data-en="Example status fields" data-zh="状态字段示例">Example status fields</p>
+          <pre class="execution-code"><code>{
+    <span class="ex-key">"selected_engine"</span>: <span class="ex-str">"tenzza"</span>,
+    <span class="ex-key">"kernel_tier"</span>: <span class="ex-str">"fused"</span>,
+    <span class="ex-key">"cpu_fallback_executions"</span>: <span class="ex-lit">0</span>
+}</code></pre>
+        </div>
+        <p class="execution-footnote" data-en="These illustrative values come from the project documentation. This page does not run GPU queries." data-zh="以上字段值摘自项目文档，仅供示例。本页未运行 GPU 查询。">These illustrative values come from the project documentation. This page does not run GPU queries.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+    <section id="benchmarks" class="bench-section" aria-labelledby="bench-heading">
+  <div class="wrap">
+    <div class="bench-heading-row">
+      <h2 id="bench-heading" data-en="Benchmark results" data-zh="性能基准">Benchmark results</h2>
+      <div class="bench-tabs" hidden>
+        <button type="button" id="bench-tab-workload" aria-controls="bench-workload" data-en="Concurrent queries" data-zh="并发查询">Concurrent queries</button>
+        <button type="button" id="bench-tab-hot" aria-controls="bench-hot" data-en="ClickBench hot run" data-zh="ClickBench 热运行">ClickBench hot run</button>
+      </div>
+    </div>
+
+    <article class="bench-panel" id="bench-workload">
+      <div class="bench-panel-main">
+        <div class="bench-stat">
+          <div class="bench-number">1.59<span>×</span></div>
+          <h3 data-en="Speedup over ClickHouse" data-zh="相对 ClickHouse 的加速比">Speedup over ClickHouse</h3>
+          <p data-en="On the same workstation, TenzzaDB finished first on 23 of 30 previously unseen queries against 100 million rows." data-zh="在同一台工作站上对 1 亿行数据执行 30 条此前未见的查询，TenzzaDB 在其中 23 条上耗时更短。">On the same workstation, TenzzaDB finished first on 23 of 30 previously unseen queries against 100 million rows.</p>
+        </div>
+        <figure class="bench-chart">
+          <figcaption class="bench-caption">
+            <strong data-en="Workload wall time" data-zh="整组查询实际耗时">Workload wall time</strong>
+            <span class="bench-hint"><i aria-hidden="true">↓</i><span data-en="Lower is better" data-zh="越低越好">Lower is better</span></span>
+          </figcaption>
+          <ul class="bench-series">
+            <li><div class="bench-series-label"><span>TenzzaDB <small>· RTX 4090</small></span><strong>31.05 s</strong></div><div class="bench-track" aria-hidden="true"><i style="--length:62.10%"></i></div></li>
+            <li><div class="bench-series-label"><span>ClickHouse <small data-en="· 32-core CPU" data-zh="· 32 核 CPU">· 32-core CPU</small></span><strong>49.38 s</strong></div><div class="bench-track" aria-hidden="true"><i class="bench-bar-cpu" style="--length:98.76%"></i></div></li>
+          </ul>
+          <div class="bench-axis" aria-hidden="true"><span>0 s</span><span>25 s</span><span>50 s</span></div>
+        </figure>
+      </div>
+      <details class="bench-method">
+        <summary><span data-en="Methodology" data-zh="测量方法">Methodology</span><span aria-hidden="true" class="bench-expand"></span></summary>
+        <p data-en="Thirty queries from upstream ClickBench/random ran three times each with four concurrent workers. The chart shows elapsed time for the entire workload on one workstation. The speedup is 49.38 divided by 31.05." data-zh="从上游 ClickBench/random 选取 30 条查询，每条重复 3 次，由 4 个 worker 并发执行。图中为同一台工作站完成整组查询的实际耗时，加速比由 49.38 除以 31.05 得出。">Thirty queries from upstream ClickBench/random ran three times each with four concurrent workers. The chart shows elapsed time for the entire workload on one workstation. The speedup is 49.38 divided by 31.05.</p>
+      </details>
+    </article>
+
+    <article class="bench-panel" id="bench-hot">
+      <div class="bench-panel-main">
+        <div class="bench-stat">
+          <div class="bench-number">0.158<span> s</span></div>
+          <h3 data-en="43 hot queries on one MI300X" data-zh="单张 MI300X 完成 43 条热查询">43 hot queries on one MI300X</h3>
+          <p data-en="TenzzaDB ran the ClickBench suite on 99,997,497 rows. The project checked the results of all 43 queries against DuckDB." data-zh="TenzzaDB 在 99,997,497 行数据上运行 ClickBench，并用 DuckDB 核对了全部 43 条查询的结果。">TenzzaDB ran the ClickBench suite on 99,997,497 rows. The project checked the results of all 43 queries against DuckDB.</p>
+        </div>
+        <figure class="bench-chart">
+          <figcaption class="bench-caption">
+            <strong data-en="Sum of hot query times" data-zh="热查询耗时之和">Sum of hot query times</strong>
+            <span class="bench-hint"><i aria-hidden="true">↓</i><span data-en="Lower is better" data-zh="越低越好">Lower is better</span></span>
+          </figcaption>
+          <ul class="bench-series">
+            <li><div class="bench-series-label"><span>AMD <small>MI300X</small></span><strong>0.158 s</strong></div><div class="bench-track" aria-hidden="true"><i style="--length:63.2%"></i></div></li>
+            <li><div class="bench-series-label"><span>NVIDIA <small>RTX 4090</small></span><strong>0.197 s</strong></div><div class="bench-track" aria-hidden="true"><i style="--length:78.8%"></i></div></li>
+            <li><div class="bench-series-label"><span>NVIDIA <small>H20</small></span><strong>0.219 s</strong></div><div class="bench-track" aria-hidden="true"><i style="--length:87.6%"></i></div></li>
+          </ul>
+          <div class="bench-axis" aria-hidden="true"><span>0 s</span><span>0.125 s</span><span>0.25 s</span></div>
+        </figure>
+      </div>
+      <details class="bench-method">
+        <summary><span data-en="Methodology" data-zh="测量方法">Methodology</span><span aria-hidden="true" class="bench-expand"></span></summary>
+        <p data-en="Each bar sums 43 hot query times on a single GPU with mode=auto and no manual tuning. These figures measure queries after warm-up. Cold starts and concurrent-workload timing answer different questions." data-zh="每根条形代表单张 GPU 在 mode=auto、未经手动调优时运行 43 条热查询的耗时总和。该口径测量预热后的查询，冷启动与并发负载需分别计时。">Each bar sums 43 hot query times on a single GPU with mode=auto and no manual tuning. These figures measure queries after warm-up. Cold starts and concurrent-workload timing answer different questions.</p>
+      </details>
+    </article>
+    <div class="bench-source">
+      <span data-en="Measurements reported by the TenzzaDB project." data-zh="测量数据由 TenzzaDB 项目提供。">Measurements reported by the TenzzaDB project.</span>
+      <a href="https://benchmark.clickhouse.com/" data-en="Upstream ClickBench ↗" data-zh="上游 ClickBench ↗">Upstream ClickBench ↗</a>
+    </div>
+  </div>
+</section>
+
+    <section id="architecture" class="architecture" aria-labelledby="arch-title">
+      <div class="wrap">
+        <p class="section-kicker" data-en="Architecture" data-zh="执行架构">Architecture</p>
+        <h2 id="arch-title" data-en="Where does a query run?" data-zh="一条查询会在哪里执行？">Where does a query run?</h2>
+        <p class="section-intro" data-en="DuckDB parses and optimizes the SQL. TenzzaDB inspects the optimized plan and chooses one of three execution paths in auto mode." data-zh="DuckDB 解析并优化 SQL。TenzzaDB 检查优化后的计划，在自动模式下选择以下三条执行路径之一。">DuckDB parses and optimizes the SQL. TenzzaDB inspects the optimized plan and chooses one of three execution paths in auto mode.</p>
+        <div class="route-diagram">
+          <div class="router"><span class="route-glyph" aria-hidden="true"><i></i><i></i><i></i></span><div><small data-en="Inside DuckDB" data-zh="在 DuckDB 内部">Inside DuckDB</small><strong data-en="Optimized plan" data-zh="优化后的计划">Optimized plan</strong></div></div>
+          <div class="route-options">
+            <div class="route-row"><span class="route-port" aria-hidden="true"></span><p class="route-title" data-en="Whole query on GPU" data-zh="整条查询交给 GPU">Whole query on GPU</p><p data-en="A supported plan runs natively on a single GPU." data-zh="受支持的完整计划在一张 GPU 上原生执行。">A supported plan runs natively on a single GPU.</p></div>
+            <div class="route-row"><span class="route-port" aria-hidden="true"></span><p class="route-title" data-en="GPU + CPU" data-zh="GPU 与 CPU 协同">GPU + CPU</p><p data-en="Eligible fragments run on the GPU. DuckDB handles the remaining work." data-zh="符合条件的计划片段交由 GPU 执行，其余部分由 DuckDB 完成。">Eligible fragments run on the GPU. DuckDB handles the remaining work.</p></div>
+            <div class="route-row"><span class="route-port neutral" aria-hidden="true"></span><p class="route-title" data-en="DuckDB on CPU" data-zh="回到 DuckDB CPU">DuckDB on CPU</p><p data-en="Queries outside GPU coverage fall back to DuckDB’s CPU engine." data-zh="超出 GPU 支持范围的查询回退到 DuckDB 的 CPU 引擎。">Queries outside GPU coverage fall back to DuckDB’s CPU engine.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap footer-inner"><a class="wordmark" href="#top" aria-label="TenzzaDB"><span class="logo-mark" aria-hidden="true"></span>Tenzza<span>DB</span></a><span>TenzzaLab</span><a class="top-link" href="#top" data-en="Back to top" data-zh="返回顶部">Back to top</a></div></footer>
+  <script src="gpu-art.js" defer></script>
+  <script src="site.js" defer></script>
+</body>
+</html>
