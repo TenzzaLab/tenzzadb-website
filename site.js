@@ -8,8 +8,13 @@
   const lightMascotSrc = mascot.getAttribute('src');
   const preference = window.matchMedia('(prefers-color-scheme: dark)');
   const aliases = { execution: 'example', architecture: 'design', benchmarks: 'performance',
-    'bench-workload': 'performance', 'bench-hot': 'performance',
+    'bench-workload': 'performance', 'bench-hot': 'performance', comparison: 'performance',
     'execution-enable': 'example', 'execution-query': 'example', 'execution-inspect': 'example' };
+  const sectionLinks = {
+    'bench-hot': '#technical-hot h2',
+    'bench-workload': '#technical-workload h2',
+    comparison: '#comparison-title'
+  };
 
   function read(key) {
     try { return localStorage.getItem(key); } catch { return null; }
@@ -40,7 +45,11 @@
     });
     const title = found.querySelector('h1');
     document.title = id === 'home' ? 'TenzzaDB' : title.textContent.trim() + ' · TenzzaDB';
-    if (moveFocus && currentPage !== id) {
+    const heading = typeof sectionLinks[raw] === 'string' && found.querySelector(sectionLinks[raw]);
+    if (heading && (moveFocus || !currentPage)) {
+      heading.focus({preventScroll: true});
+      heading.scrollIntoView({block: 'start'});
+    } else if (moveFocus) {
       document.getElementById('main').focus({preventScroll: true});
       window.scrollTo(0, 0);
     }
@@ -52,6 +61,9 @@
       node.textContent = node.dataset[lang];
     });
     links.forEach(a => a.setAttribute('aria-label', lang === 'en' ? a.dataset.labelEn : a.dataset.labelZh));
+    document.querySelector('[data-quickstart]').href = lang === 'zh'
+      ? 'https://github.com/TenzzaLab/TenzzaDB/blob/main/README.zh-CN.md#快速开始'
+      : 'https://github.com/TenzzaLab/TenzzaDB#quickstart';
     languageButton.textContent = lang === 'en' ? '中文' : 'EN';
     languageButton.setAttribute('aria-label',lang === 'en' ? '切换到中文' : 'Switch to English');
     mascot.alt = lang === 'en'
