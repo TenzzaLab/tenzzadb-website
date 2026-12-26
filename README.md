@@ -1,23 +1,40 @@
-# TenzzaDB website
+# TenzzaDB Website
 
-TenzzaDB 的中英双语项目网站包含首页、系统设计、显存缓存、SQL 查询示例和性能评测。静态资源全部随仓库提供，直接用浏览器打开 `index.html` 即可预览。也可以在仓库根目录启动本机服务：
+Zero-build bilingual (`EN` / `中文`) static website for **TenzzaDB** — *"PyTorch has CUDA. Now DuckDB has Tenzza."* — deployed via GitHub Pages. All assets (Inter webfont, light/dark red-panda mascot illustrations, CSS, and vanilla JS) ship directly in the repository with zero bundler or build step.
+
+## Local Preview
+
+Open `index.html` directly or serve from the repository root:
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-打开 <http://127.0.0.1:8000>。站点使用片段路由，专题链接可以直接分享，如 `/#/performance`。示例展示文档记录的状态字段。
+Visit <http://127.0.0.1:8000>. Hash routes link directly to each section: `#/`, `#/design`, `#/storage`, `#/example`, `#/performance`, `#/bench-hot`, `#/bench-m5`, `#/bench-v2`, `#/agents`.
 
-| 文件 | 用途 |
+## Files
+
+| File | Purpose |
 | --- | --- |
-| `index.html` | 五个页面的中英文内容、基准数据与代码示例 |
-| `styles.css` | 响应式布局、字体及浅色和深色主题 |
-| `site.js` | 页面切换、显示偏好和示例交互 |
-| `mascot.webp`、`mascot-dark.webp` | 浅色与深色主题下的 TenzzaDB 原创小熊猫主视觉 |
-| `inter-latin.woff2`、`FONT-LICENSE.txt` | 随站点提供的 Inter 字体和授权文本 |
+| `index.html` | Bilingual (`data-en` / `data-zh`) content across all 5 views: Agent-Era hero, interactive Quickstart tabs (`DuckDB SQL`, `Python & Polars`, `AI Agent / MCP`) with honest working-today vs `Wave A (In Progress)` badges, 5 product pillars, 6-step AI Agent workflow timeline, architecture, VRAM & storage, examples, and empirically verified multi-GPU scoreboard |
+| `styles.css` | Responsive layout, typography, light/dark theme tokens, and accessible tab/card/table styles |
+| `site.js` | Hash routing, EN/中文 switcher, light/dark theme persistence, accessible keyboard-navigable Quickstart tabs, and clipboard copy controls |
+| `mascot.webp`, `mascot-dark.webp` | Original TenzzaDB red-panda mascot artwork for light and dark themes |
+| `inter-latin.woff2`, `FONT-LICENSE.txt` | Local Inter variable font and license text |
 
-设计参考 [GenDB-V](https://genlang-v.github.io/GenDB-V/)。评测数据已按 [TenzzaDB 的 65f1991 版本](https://github.com/TenzzaLab/TenzzaDB/blob/65f19914cce250325845e75c0cc9c2ddcf3b2eeb/README.zh-CN.md) 核对。
+## Empirical Benchmark Provenance
 
-性能页的并发对比采用 [ClickBench/random 同机报告](https://github.com/TenzzaLab/TenzzaDB/blob/65f19914cce250325845e75c0cc9c2ddcf3b2eeb/benchmarks/clickbench/results/20261206/random-vs-clickhouse-local-rtx4090.json) 的整组实际耗时。性能页的单卡热查询数据来自 [12 月 6 日的三款 GPU](https://github.com/TenzzaLab/TenzzaDB/tree/65f19914cce250325845e75c0cc9c2ddcf3b2eeb/benchmarks/clickbench/results/20261206) 和 [12 月 13 日的 H100 SXM5 与 MI325X](https://github.com/TenzzaLab/TenzzaDB/tree/65f19914cce250325845e75c0cc9c2ddcf3b2eeb/benchmarks/clickbench/results/20261213)。按[评测方法](https://github.com/TenzzaLab/TenzzaDB/blob/65f19914cce250325845e75c0cc9c2ddcf3b2eeb/docs/benchmarks.md)对每条查询取第 2、3 次运行的较短耗时，汇总 43 条后四舍五入至毫秒。
+Every numeric benchmark on the site is sourced strictly from verified `TenzzaLab/TenzzaDB` artifacts and live hardware runs (`tuned=no`, independent DuckDB 1.3.0 oracle verification), with planned Wave A/B capabilities explicitly labeled as targets:
 
-首页对比[一张 MI300X 的实测结果](https://github.com/TenzzaLab/TenzzaDB/blob/65f19914cce250325845e75c0cc9c2ddcf3b2eeb/benchmarks/clickbench/results/20261206/digitalocean-mi300x-192gb.json)与 [intent-gizmosql 的公开记录](https://github.com/ClickHouse/ClickBench/blob/feabec2f50ce6b5c6ad3f787781592cf0b785903/intent-gizmosql/results/20261012/c8g.metal-48xl.json)。[2026-12-13 的 ClickBench 数据](https://github.com/ClickHouse/ClickBench/blob/feabec2f50ce6b5c6ad3f787781592cf0b785903/data.generated.js)中，排除模拟数据和缺失热运行的记录，逐条取后两次耗时较小值再对 43 条求和，得到 1,278 份完整结果。最低为 0.519 秒，来自默认隐藏的 [Joke 类调优记录](https://github.com/ClickHouse/ClickBench/blob/feabec2f50ce6b5c6ad3f787781592cf0b785903/intent-gizmosql/template.json#L4-L5)。另一项对比沿用项目 README 引用的 [2026-12-05 ClickHouse 记录](https://github.com/ClickHouse/ClickBench/blob/feabec2f50ce6b5c6ad3f787781592cf0b785903/clickhouse/results/20261205/c8g.metal-48xl.json)，总耗时 1.545 秒。以 TenzzaDB 实测的 0.158207 秒为分母，两个加速比分别为 3.28× 和 9.8×。三组测试的硬件配置不同，[官方热榜计分](https://github.com/ClickHouse/ClickBench/blob/feabec2f50ce6b5c6ad3f787781592cf0b785903/index.html#L1297-L1327)采用几何平均值。更新时需重新核对参考项、日期、分类和未舍入总耗时。
+- **ClickBench 100M Official (`99,997,497` rows, 43/43 queries, `tuned=no`)**:
+  - AMD Instinct MI325X 256 GB (`ROCm 10.0`, genuine `drop_caches=3`): `benchmarks/clickbench/results/20261214/digitalocean-mi325x-256gb.json` (`10.47 s` cold / `0.196 s` hot / `452.76 QPS` / `7.84 GB` on disk).
+  - NVIDIA H100 SXM5 80 GB (`CUDA 13.0`, genuine `drop_caches=3`): `benchmarks/clickbench/results/20261215/digitalocean-h100-80gb.json` (`20.39 s` cold / `0.291 s` hot / `323.28 QPS` / `7.84 GB` on disk).
+  - NVIDIA RTX 4090 24 GB (`CUDA 13.1`, WSL2 warm OS cache): `benchmarks/clickbench/results/20261206/local-rtx4090-24gb.json` (`8.10 s` cold / `0.197 s` hot / `17.2 GB` persistent peak VRAM / `34.5×` faster hot total vs same-machine 32-core ClickHouse `6.780 s`).
+  - AMD Instinct MI300X 192 GB (`ROCm 7.2.4`): `benchmarks/clickbench/results/20261206/digitalocean-mi300x-192gb.json` (`0.158207 s` in-memory hot = `3.28×` vs `intent-gizmosql 0.519 s`, `9.8×` vs 192-vCPU ClickHouse `1.545 s`) and durable `drop_caches=3` (`18.67 s` cold / `0.283 s` hot in `benchmarks/clickbench/README.md`).
+  - NVIDIA H20 96 GB: `benchmarks/clickbench/results/20261206/autodl-h20-96gb.json` (`0.219 s` hot).
+- **Generalization & v2 Push-Based Pipeline (RTX 4090 100M)**:
+  - Official 4-worker concurrent `ClickBench/random/` report: `benchmarks/clickbench/results/20261206/random-vs-clickhouse-local-rtx4090.json` (`31.05 s` vs `49.38 s`, `1.59×` wall / `2.37×` GM, widening `1.75× <= 2.0×`, `23/30` wins, `90/90` ok).
+  - v2 push-based pipeline live verification: ClickBench 43Q `245.9 ms`, Random 30Q `8.75×` vs 32T ClickHouse, Poison-Corpus Differential Fuzzer `54/54` PASS, `TENZZA_DISABLE_SPECIALIZATIONS=1` verified.
+- **Apple Silicon M5 Metal 4 (`macOS arm64`, UMA, `libtenzza_engine.dylib`, commit `2d686d6`)**:
+  - `54/54` Poison-Corpus Differential Fuzzer PASS under `MTL_SHADER_VALIDATION=1` (`0` faults), `11/11` `ctest` PASS, exact `184` C ABI exports.
+  - ClickBench 43Q @ 10M `4.74×` Total (`2.05×` Pure GM, `43/43` PASS); TPC-H SF10 `2.06×` Total / `2.42×` Pure GM (`Q21` `85.5 ms`, `22/22` PASS); Random 30Q @ 10M `30/30` PASS (`1.44×` Total / `2.06×` Pure GM) vs 10T DuckDB CPU.
