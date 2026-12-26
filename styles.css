@@ -109,7 +109,11 @@ main:focus { outline: none; }
 .proof-pill {
   display: inline-flex;
   align-items: baseline;
-  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 100%;
+  text-align: center;
+  gap: 4px 8px;
   padding: 8px 15px;
   border-radius: 999px;
   border: 1px solid var(--line);
@@ -166,6 +170,9 @@ main:focus { outline: none; }
 .quickstart-section { margin-top: clamp(32px,4.2vw,54px); }
 .qs-tablist {
   display: inline-flex;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   padding: 4px;
   gap: 4px;
   border-radius: 14px;
@@ -276,6 +283,7 @@ main:focus { outline: none; }
 
 /* AI Agent 6-Step Workflow Timeline */
 .agent-timeline-section { margin-top: clamp(46px,5.5vw,76px); }
+#agent-loop-title { scroll-margin-top: 84px; }
 .agent-steps {
   list-style: none;
   margin: 0;
@@ -425,6 +433,9 @@ footer a:hover { text-decoration: underline; text-underline-offset: 3px; }
   .tools { gap: 0; }
   .tools a, .tools button { min-width: 29px; height: 32px; font-size: .8rem; }
   .tools .theme { margin: 0; }
+  .qs-tablist { width: 100%; }
+  .qs-tab { font-size: .82rem; padding: 7px 11px; flex: 1 0 auto; text-align: center; }
+  .proof-pill { font-size: .82rem; padding: 7px 12px; }
   .agent-steps { grid-template-columns: 1fr; }
   .story-card { border-radius: 22px; }
   .speedups { grid-template-columns: 1fr; gap: 16px; }
