@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>TenzzaDB: make DuckDB 10× faster with one line of Python</title>
-<meta name="description" content="Make DuckDB 10× faster with one line of Python. TenzzaDB runs your DuckDB SQL on NVIDIA and AMD GPUs: 15× faster than DuckDB on ClickBench, same results down to the last NULL.">
+<title>TenzzaDB: make DuckDB 10×+ faster with one line of Python</title>
+<meta name="description" content="Make DuckDB 10×+ faster with one line of Python. TenzzaDB turns the GPU in your Mac, or your NVIDIA or AMD card, into a DuckDB accelerator with exactly the same results.">
 <link rel="canonical" href="https://tenzzalab.github.io/tenzzadb-website/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tenzzalab.github.io/tenzzadb-website/">
-<meta property="og:title" content="TenzzaDB: make DuckDB 10× faster with one line of Python">
-<meta property="og:description" content="15× faster than DuckDB on ClickBench. 24× faster than ClickHouse on the same machine. Same results as DuckDB, on the NVIDIA or AMD GPU you already have.">
+<meta property="og:title" content="TenzzaDB: make DuckDB 10×+ faster with one line of Python">
+<meta property="og:description" content="GPU acceleration for DuckDB on your Mac, NVIDIA, and AMD. Same SQL, same files, exactly the same results.">
 <meta property="og:image" content="https://tenzzalab.github.io/tenzzadb-website/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -63,8 +63,8 @@
       <div class="hero-copy">
         <p class="eyebrow" data-zh="开源 · Mac · NVIDIA · AMD">Open source · Mac · NVIDIA · AMD</p>
         <h1 id="hero-title" class="wordmark" aria-label="TenzzaDB"><span class="fire">Ten</span>zza<span class="jade">DB</span></h1>
-        <p class="tagline" data-zh="一行 Python，<br>DuckDB 提速 10 倍。">Make DuckDB 10× faster<br>with one line of Python.</p>
-        <p class="lead" data-zh="不换数据库、不改 SQL、不搬数据。TenzzaDB 把你的 DuckDB 查询交给手头现成的 GPU，Mac、NVIDIA、AMD 都行：ClickBench 上比 DuckDB 快 15 倍，结果分毫不差。">No new database, no SQL rewrite, no data migration. TenzzaDB runs your DuckDB queries on the GPU you already have, in your Mac or on an NVIDIA or AMD card: 15× faster than DuckDB on ClickBench, with the same results down to the last NULL.</p>
+        <p class="tagline" data-zh="一行 Python，<br>DuckDB 提速 10 倍以上。">Make DuckDB 10×+ faster<br>with one line of Python.</p>
+        <p class="lead" data-zh="TenzzaDB 把你手头现成的 GPU 变成 DuckDB 加速器，Mac、NVIDIA、AMD 都行。SQL、数据文件、工具链全都不用换，结果完全一致。">TenzzaDB turns the GPU you already have into a DuckDB accelerator, on your Mac or on NVIDIA and AMD. Keep your SQL, your files, and your tools, and get exactly the same results.</p>
         <div class="cta-row">
           <a class="button primary" href="#quickstart" data-zh="快速开始">Get started</a>
           <a class="button" href="https://github.com/TenzzaLab/TenzzaDB" data-zh="在 GitHub 上查看">View on GitHub</a>
@@ -87,11 +87,11 @@ con = duckdb.connect(<span class="s">"analytics.duckdb"</span>, read_only=<span 
 con.sql(<span class="s">"SELECT region_id, SUM(amount), COUNT(*) FROM events GROUP BY region_id"</span>).show()</code></pre>
       </div>
 
-      <ul class="stats" aria-label="Measured results">
-        <li><strong>15×</strong><span data-zh="ClickBench 上比 DuckDB 更快（单张 GPU 对比 192 vCPU）">faster than DuckDB on ClickBench (one GPU vs. 192 vCPUs)</span></li>
-        <li><strong>0.196 s</strong><span data-zh="跑完 1 亿行 ClickBench 全部 43 条查询（热跑）">to run all 43 ClickBench queries on 100M rows (hot)</span></li>
-        <li><strong>24×</strong><span data-zh="同一台机器上，ClickBench 比 ClickHouse 更快">faster than ClickHouse on ClickBench, same machine</span></li>
-        <li><strong>28 / 30</strong><span data-zh="条陌生查询快于同机 ClickHouse">unseen queries faster than ClickHouse, same machine</span></li>
+      <ul class="stats" aria-label="Key features">
+        <li><strong>10×+</strong><span data-zh="比 DuckDB 更快">faster than DuckDB</span></li>
+        <li><strong data-zh="1 行">1 line</strong><span data-zh="Python 开启，SQL 一行不改">of Python to turn it on, zero SQL changes</span></li>
+        <li><strong data-zh="任意 GPU">Any GPU</strong><span data-zh="Mac、NVIDIA、AMD 都能用">Mac, NVIDIA, or AMD</span></li>
+        <li><strong>100%</strong><span data-zh="与 DuckDB 相同的结果">identical results to DuckDB</span></li>
       </ul>
     </div>
   </section>
