@@ -39,6 +39,7 @@
       <a href="#quickstart" data-zh="快速开始">Quickstart</a>
       <a href="#benchmarks" data-zh="性能">Benchmarks</a>
       <a href="#correctness" data-zh="正确性">Correctness</a>
+      <a href="#faq" data-zh="常见问题">FAQ</a>
       <a href="https://github.com/TenzzaLab/TenzzaDB/blob/main/docs/README.md" data-zh="文档">Docs</a>
     </nav>
     <div class="tools">
@@ -60,10 +61,10 @@
   <section class="hero" id="top" aria-labelledby="hero-title">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow" data-zh="开源 · NVIDIA · AMD · Apple Silicon 即将支持">Open source · NVIDIA · AMD · Apple Silicon coming soon</p>
+        <p class="eyebrow" data-zh="开源 · Mac · NVIDIA · AMD">Open source · Mac · NVIDIA · AMD</p>
         <h1 id="hero-title" class="wordmark" aria-label="TenzzaDB"><span class="fire">Ten</span>zza<span class="jade">DB</span></h1>
         <p class="tagline" data-zh="一行 Python，<br>DuckDB 提速 10 倍。">Make DuckDB 10× faster<br>with one line of Python.</p>
-        <p class="lead" data-zh="不换数据库、不改 SQL、不搬数据。TenzzaDB 把你的 DuckDB 查询交给手头现成的 NVIDIA 或 AMD GPU：ClickBench 上比 DuckDB 快 15 倍，结果分毫不差。">No new database, no SQL rewrite, no data migration. TenzzaDB runs your DuckDB queries on the NVIDIA or AMD GPU you already have: 15× faster than DuckDB on ClickBench, with the same results down to the last NULL.</p>
+        <p class="lead" data-zh="不换数据库、不改 SQL、不搬数据。TenzzaDB 把你的 DuckDB 查询交给手头现成的 GPU，Mac、NVIDIA、AMD 都行：ClickBench 上比 DuckDB 快 15 倍，结果分毫不差。">No new database, no SQL rewrite, no data migration. TenzzaDB runs your DuckDB queries on the GPU you already have, in your Mac or on an NVIDIA or AMD card: 15× faster than DuckDB on ClickBench, with the same results down to the last NULL.</p>
         <div class="cta-row">
           <a class="button primary" href="#quickstart" data-zh="快速开始">Get started</a>
           <a class="button" href="https://github.com/TenzzaLab/TenzzaDB" data-zh="在 GitHub 上查看">View on GitHub</a>
@@ -95,6 +96,36 @@ con.sql(<span class="s">"SELECT region_id, SUM(amount), COUNT(*) FROM events GRO
     </div>
   </section>
 
+  <section class="section platforms-section" id="platforms" aria-labelledby="plat-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="plat-title" data-zh="你手头的 GPU 都能跑">Runs on the GPU you already have</h2>
+      </div>
+      <div class="platforms">
+        <article class="platform featured">
+          <span class="plat-tag" data-zh="Mac">Mac</span>
+          <h3>Apple Silicon</h3>
+          <p data-zh="Metal 后端，CPU 与 GPU 共享内存，零拷贝。你桌上的 MacBook 就是一台 GPU 数据库。">Metal backend with unified memory and zero copies. The MacBook on your desk is now a GPU database.</p>
+          <p class="plat-meta" data-zh="实测：Apple M5（MacBook Air）">Tested on Apple M5 (MacBook Air)</p>
+        </article>
+        <article class="platform">
+          <span class="plat-tag" data-zh="服务器 · 工作站">Server · Workstation</span>
+          <h3>NVIDIA</h3>
+          <p data-zh="CUDA 后端，覆盖 <code>sm_75</code>–<code>sm_90</code>，从游戏显卡到数据中心 GPU。">CUDA backend for <code>sm_75</code>–<code>sm_90</code>, from gaming cards to data-center GPUs.</p>
+          <p class="plat-meta" data-zh="实测：RTX 4090、A100、H20、H100">Tested on RTX 4090, A100, H20, H100</p>
+        </article>
+        <article class="platform">
+          <span class="plat-tag" data-zh="服务器 · 工作站">Server · Workstation</span>
+          <h3>AMD</h3>
+          <p data-zh="ROCm / HIP 后端，覆盖 <code>gfx90a</code>、<code>gfx942</code>、<code>gfx1100</code>，和 NVIDIA 用同一份代码。">ROCm / HIP backend for <code>gfx90a</code>, <code>gfx942</code>, and <code>gfx1100</code>, from the same code as NVIDIA.</p>
+          <p class="plat-meta" data-zh="实测：MI300X、MI325X">Tested on MI300X, MI325X</p>
+        </article>
+      </div>
+      <p class="note" data-zh="没有受支持的 GPU？所有查询都会交给 DuckDB 在 CPU 上执行，照样可用。">No supported GPU? Every query runs on DuckDB's CPU engine, so it still works.</p>
+    </div>
+  </section>
+
+
   <section class="section" id="quickstart" aria-labelledby="qs-title">
     <div class="wrap">
       <div class="section-head">
@@ -104,7 +135,7 @@ con.sql(<span class="s">"SELECT region_id, SUM(amount), COUNT(*) FROM events GRO
       <ol class="steps">
         <li class="step">
           <h3><span class="num">1</span><span data-zh="构建">Build</span></h3>
-          <p data-zh="需要 Linux x86_64、Python 3.11+，以及装好 CUDA 或 ROCm 的 GPU。">Linux x86_64, Python 3.11+, and a GPU with CUDA or ROCm installed.</p>
+          <p data-zh="需要 Apple Silicon 的 Mac，或装好 CUDA / ROCm 的 Linux x86_64 + GPU，以及 Python 3.11+。">A Mac with Apple Silicon, or Linux x86_64 with a CUDA or ROCm GPU. Python 3.11+.</p>
           <div class="code-head"><span>Shell</span><button class="copy" type="button" data-copy="code-build" data-zh="复制">Copy</button></div>
 <pre id="code-build"><code>git clone https://github.com/TenzzaLab/TenzzaDB.git
 cd TenzzaDB
@@ -145,7 +176,7 @@ CALL tenzza_pin(<span class="s">'events'</span>);</code></pre>
     <div class="wrap">
       <div class="section-head">
         <h2 id="why-title" data-zh="为什么选择 TenzzaDB">Why TenzzaDB</h2>
-        <p data-zh="大多数 GPU 数据库要求你迁移到单独的服务、改写成 DataFrame 代码，或者绑定某一家显卡厂商。TenzzaDB 不需要这些。">Most GPU databases ask you to move to a separate server, rewrite your queries as DataFrame code, or commit to one GPU vendor. TenzzaDB asks for none of that.</p>
+        <p data-zh="大多数 GPU 数据库要求你迁移到单独的服务、改写成 DataFrame 代码，或者绑定某一家显卡厂商。TenzzaDB 不需要这些，连 Mac 都能跑。">Most GPU databases ask you to move to a separate server, rewrite your queries as DataFrame code, or commit to one GPU vendor. TenzzaDB asks for none of that, and it even runs on your Mac.</p>
       </div>
       <div class="cards">
         <article class="card">
@@ -162,7 +193,7 @@ CALL tenzza_pin(<span class="s">'events'</span>);</code></pre>
         </article>
         <article class="card">
           <h3 data-zh="运行时小，可移植">Small, portable runtime</h3>
-          <p data-zh="只有一个原生库，CUDA 和 ROCm 用同一份源码构建，不依赖 PyTorch、RAPIDS 或 JVM。">One native library, built from the same source for CUDA and ROCm. No PyTorch, RAPIDS, or JVM.</p>
+          <p data-zh="只有一个原生库，Metal、CUDA、ROCm 用同一份源码构建，不依赖 PyTorch、RAPIDS 或 JVM。">One native library, built from the same source for Metal, CUDA, and ROCm. No PyTorch, RAPIDS, or JVM.</p>
         </article>
       </div>
       <article class="card wide">
@@ -248,21 +279,18 @@ so large scans use the local GPU.</code></pre>
     </div>
   </section>
 
-  <section class="section" id="platforms" aria-labelledby="plat-title">
+
+  <section class="section alt" id="faq" aria-labelledby="faq-title">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="plat-title" data-zh="支持平台">Supported platforms</h2>
+        <h2 id="faq-title" data-zh="常见问题">FAQ</h2>
       </div>
-      <div class="card table-scroll">
-        <table>
-          <thead><tr><th data-zh="平台">Platform</th><th data-zh="后端">Backend</th><th data-zh="实测硬件">Tested on</th><th data-zh="状态">Status</th></tr></thead>
-          <tbody>
-            <tr><td>Linux x86_64 · NVIDIA <code>sm_75</code>–<code>sm_90</code></td><td>CUDA</td><td>RTX 4090, A100, H20, H100</td><td><span class="pill ok" data-zh="已支持">Supported</span></td></tr>
-            <tr><td>Linux x86_64 · AMD <code>gfx90a</code> / <code>gfx942</code> / <code>gfx1100</code></td><td>ROCm / HIP</td><td>MI300X, MI325X</td><td><span class="pill ok" data-zh="已支持">Supported</span></td></tr>
-            <tr><td>macOS arm64 · Apple Silicon</td><td>Metal</td><td data-zh="M 系列">M-series</td><td><span class="pill wip" data-zh="开发中">In development</span></td></tr>
-            <tr><td data-zh="没有受支持 GPU 的机器">Machines without a supported GPU</td><td>DuckDB CPU</td><td>—</td><td><span class="pill ok" data-zh="已支持（回退）">Supported (fallback)</span></td></tr>
-          </tbody>
-        </table>
+      <div class="faq">
+        <details><summary data-zh="TenzzaDB 会不会给出和 DuckDB 不一样的答案？">Will TenzzaDB ever give me a different answer than DuckDB?</summary><p data-zh="不会。每个 GPU 算子都以 DuckDB 1.3.0 为准，GPU 不支持的部分直接由 DuckDB 执行。">No. DuckDB 1.3.0 is the reference for every GPU operator, and anything the GPU doesn't support runs on DuckDB itself.</p></details>
+        <details><summary data-zh="需要改 SQL 或者转换数据吗？">Do I need to change my SQL or convert my data?</summary><p data-zh="不需要。原有 DuckDB 文件照样用同样的 SQL 查询，Parquet 和 Vortex 文件也可以直接查。">No. Use the same SQL on your existing DuckDB files, or query Parquet and Vortex files directly.</p></details>
+        <details><summary data-zh="数据比显存还大怎么办？">What if my data is bigger than GPU memory?</summary><p data-zh="列在 GPU 上保持压缩，能装下的数据远超原始大小。再大的数据会流式经过 GPU 缓存并自动淘汰，也可以把最热的列固定在显存里。">Columns stay compressed on the GPU, so far more data fits than its raw size suggests. Beyond that, data streams through the GPU cache with automatic eviction, and you can pin the hottest columns.</p></details>
+        <details><summary data-zh="怎么知道哪些部分跑在了 GPU 上？">How do I know what ran on the GPU?</summary><p data-zh="<code>tenzza.status(con)</code> 和 <code>EXPLAIN ANALYZE</code> 会显示每个算子、耗时以及回退原因。用 <code>mode=&quot;gpu&quot;</code> 可以让任何回退直接报错。"><code>tenzza.status(con)</code> and <code>EXPLAIN ANALYZE</code> show each operator, its timing, and the reason for any fallback. Use <code>mode="gpu"</code> to turn any fallback into an error.</p></details>
+        <details><summary data-zh="支持哪个版本的 DuckDB？">Which DuckDB version does it support?</summary><p data-zh="DuckDB 1.3.0，<code>make setup</code> 会自动装好。">DuckDB 1.3.0. <code>make setup</code> installs it for you.</p></details>
       </div>
     </div>
   </section>
@@ -270,10 +298,10 @@ so large scans use the local GPU.</code></pre>
   <section class="section closer" aria-labelledby="closer-title">
     <div class="wrap closer-inner">
       <h2 id="closer-title" data-zh="在你的 GPU 上试试">Try it on your GPU</h2>
-      <p data-zh="TenzzaDB 目前是开发版（0.1.0.dev0）。欢迎提交 bug、性能测试报告和 PR。">TenzzaDB is a development snapshot (0.1.0.dev0). Bug reports, benchmark reports, and pull requests are welcome.</p>
+      <p data-zh="Mac、NVIDIA、AMD 都行。两条命令构建，一行 Python 开启。">On your Mac, NVIDIA, or AMD GPU. Two commands to build, one line of Python to turn it on.</p>
       <div class="cta-row center">
         <a class="button primary" href="https://github.com/TenzzaLab/TenzzaDB#quickstart" data-zh="阅读快速开始">Read the quickstart</a>
-        <a class="button" href="https://github.com/TenzzaLab/TenzzaDB/blob/main/docs/roadmap.md" data-zh="查看路线图">See the roadmap</a>
+        <a class="button" href="https://github.com/TenzzaLab/TenzzaDB" data-zh="在 GitHub 上点个 Star">Star on GitHub</a>
       </div>
     </div>
   </section>
