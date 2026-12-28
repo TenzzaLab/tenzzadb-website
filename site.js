@@ -31,7 +31,7 @@
     translatable.forEach(el => { el.innerHTML = el.dataset[lang]; });
     languageButton.textContent = lang === 'zh' ? 'EN' : '中文';
     languageButton.setAttribute('aria-label', lang === 'zh' ? 'Switch to English' : '切换到中文');
-    document.title = lang === 'zh' ? 'TenzzaDB：给 DuckDB 装上 GPU' : 'TenzzaDB: GPU acceleration for DuckDB';
+    document.title = lang === 'zh' ? 'TenzzaDB：一行 Python，DuckDB 提速 10 倍' : 'TenzzaDB: make DuckDB 10× faster with one line of Python';
     applyTheme();
   }
 
