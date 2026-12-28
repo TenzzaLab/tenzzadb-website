@@ -30,7 +30,8 @@ Every number on the page must link to, or be traceable to, a result file in [`Te
 | ClickBench hot/cold/load, AMD MI325X | `benchmarks/clickbench/results/20261214/digitalocean-mi325x-256gb.json` |
 | ClickBench hot/cold/load, NVIDIA H100 | `benchmarks/clickbench/results/20261215/digitalocean-h100-80gb.json` |
 | ClickBench hot/cold, NVIDIA RTX 4090 (WSL2, warm page cache) | `benchmarks/clickbench/results/20261206/local-rtx4090-24gb.json` |
-| 30 unseen queries vs ClickHouse (1.59× wall, 2.37× geomean, 23/30) | `benchmarks/clickbench/results/20261206/random-vs-clickhouse-local-rtx4090.json` |
+| "15×" vs DuckDB and "7.9×" vs ClickHouse | MI325X 0.196 s vs the public ClickBench hot runs of DuckDB (3.011 s) and ClickHouse (1.545 s) on 192 vCPU |
+| Same-machine head to head (24× / 23.8× ClickBench hot run, 3.0× geomean, 28/30 unseen queries) | `benchmarks/clickbench/results/20261228/random-vs-clickhouse-local-rtx4090.json` |
 | Other systems' ClickBench hot times | Public ClickBench leaderboard, fastest entry per system |
 
 Platform status must match the "Supported platforms" table in the main README. Apple Silicon stays "In development" until a release-verified Metal build ships.

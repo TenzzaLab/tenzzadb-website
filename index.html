@@ -62,8 +62,8 @@
       <div class="hero-copy">
         <p class="eyebrow" data-zh="开源 DuckDB 扩展 · NVIDIA · AMD">Open-source DuckDB extension · NVIDIA · AMD</p>
         <h1 id="hero-title" class="wordmark" aria-label="TenzzaDB"><span class="fire">Ten</span>zza<span class="jade">DB</span></h1>
-        <p class="tagline" data-zh="给 DuckDB 装上 GPU。">GPU acceleration for DuckDB.</p>
-        <p class="lead" data-zh="一行 Python，结果与 DuckDB 完全一致，用的就是你手头的 NVIDIA 或 AMD GPU。GPU 跑不了的查询会自动交回 DuckDB 的 CPU 引擎。">One line of Python. Same results as DuckDB. Runs on the NVIDIA or AMD GPU you already have, and hands anything the GPU can't run back to DuckDB's CPU engine.</p>
+        <p class="tagline" data-zh="DuckDB 的 GPU 极速版。">DuckDB at GPU speed.</p>
+        <p class="lead" data-zh="一行 Python，结果与 DuckDB 完全一致。单张 GPU 跑完 1 亿行 ClickBench 只要 0.196 秒，比 192 vCPU 服务器上的 DuckDB 快 15 倍、比 ClickHouse 快 7.9 倍。">One line of Python. Same results as DuckDB. A single GPU finishes the 100-million-row ClickBench in 0.196 s: 15× faster than DuckDB and 7.9× faster than ClickHouse on a 192-vCPU server.</p>
         <div class="cta-row">
           <a class="button primary" href="#quickstart" data-zh="快速开始">Get started</a>
           <a class="button" href="https://github.com/TenzzaLab/TenzzaDB" data-zh="在 GitHub 上查看">View on GitHub</a>
@@ -87,9 +87,10 @@ con.sql(<span class="s">"SELECT region_id, SUM(amount), COUNT(*) FROM events GRO
       </div>
 
       <ul class="stats" aria-label="Measured results">
-        <li><strong>0.196 s</strong><span data-zh="ClickBench 1 亿行热跑，单张 MI325X">ClickBench hot run, 100M rows, one MI325X</span></li>
-        <li><strong>1.59×</strong><span data-zh="30 条陌生查询上，比同机 32 线程 ClickHouse 更快">faster than 32-thread ClickHouse on 30 unseen queries</span></li>
-        <li><strong>43 / 43</strong><span data-zh="ClickBench 查询结果与 DuckDB 一致">ClickBench queries match DuckDB results</span></li>
+        <li><strong>15×</strong><span data-zh="ClickBench 上比 DuckDB 更快（单张 GPU 对比 192 vCPU）">faster than DuckDB on ClickBench (one GPU vs. 192 vCPUs)</span></li>
+        <li><strong>0.196 s</strong><span data-zh="跑完 1 亿行 ClickBench 全部 43 条查询（热跑）">to run all 43 ClickBench queries on 100M rows (hot)</span></li>
+        <li><strong>24×</strong><span data-zh="同一台机器上，ClickBench 比 ClickHouse 更快">faster than ClickHouse on ClickBench, same machine</span></li>
+        <li><strong>28 / 30</strong><span data-zh="条陌生查询快于同机 ClickHouse">unseen queries faster than ClickHouse, same machine</span></li>
       </ul>
     </div>
   </section>
@@ -217,14 +218,14 @@ so large scans use the local GPU.</code></pre>
           <p class="note" data-zh="* 本地工作站运行在 WSL2 上，无法清空系统页缓存；云端冷跑在每条查询前都清空了缓存。">* The workstation runs WSL2, which can't drop the OS page cache. Cloud cold runs cleared the cache before every query.</p>
         </div>
         <div class="card">
-          <h3 data-zh="未见过的查询">Queries it has never seen</h3>
-          <p data-zh="ClickBench 的题目早已公开，所以我们还用 <code>ClickBench/random/</code> 测试：30 条由大模型生成的新查询，在同一台工作站上与 ClickHouse 26.12（32 线程）对比。"><code>ClickBench/random/</code> has 30 LLM-written queries the engine was never tuned for. Same workstation, against ClickHouse 26.12 with 32 threads:</p>
+          <h3 data-zh="同一台机器，正面对比 ClickHouse">Head to head with ClickHouse, same machine</h3>
+          <p data-zh="当前 <code>main</code> 分支，RTX 4090 对比 ClickHouse 26.12（32 线程）。<code>ClickBench/random/</code> 是 30 条引擎从未针对优化过的大模型生成查询。">Current <code>main</code> on an RTX 4090 against ClickHouse 26.12 with 32 threads. <code>ClickBench/random/</code> is 30 LLM-written queries the engine was never tuned for.</p>
           <ul class="kpis">
-            <li><strong>1.59×</strong><span data-zh="总墙钟时间更快">faster total wall time</span></li>
-            <li><strong>2.37×</strong><span data-zh="几何平均更快">faster geometric mean</span></li>
-            <li><strong>23 / 30</strong><span data-zh="条查询更快">queries faster</span></li>
+            <li><strong>23.8×</strong><span data-zh="ClickBench 43 条热跑（0.307 秒 vs 7.32 秒）">ClickBench hot run (0.307 s vs 7.32 s)</span></li>
+            <li><strong>3.0×</strong><span data-zh="陌生查询几何平均">unseen queries, geometric mean</span></li>
+            <li><strong>28 / 30</strong><span data-zh="条陌生查询更快">unseen queries faster</span></li>
           </ul>
-          <p class="note"><a href="https://github.com/TenzzaLab/TenzzaDB/blob/main/benchmarks/clickbench/results/20261206/random-vs-clickhouse-local-rtx4090.json" data-zh="结果文件">Result file</a> · <a href="https://github.com/TenzzaLab/TenzzaDB/blob/main/docs/benchmarks.md" data-zh="方法与复现步骤">Methodology and how to reproduce</a></p>
+          <p class="note"><a href="https://github.com/TenzzaLab/TenzzaDB/blob/main/benchmarks/clickbench/results/20261228/random-vs-clickhouse-local-rtx4090.json" data-zh="结果文件">Result file</a> · <a href="https://github.com/TenzzaLab/TenzzaDB/blob/main/docs/benchmarks.md" data-zh="方法与复现步骤">Methodology and how to reproduce</a></p>
         </div>
       </div>
     </div>
